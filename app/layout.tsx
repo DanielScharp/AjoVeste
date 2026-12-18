@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -47,6 +48,8 @@ export default function RootLayout({
       <body className={`${cormorant.variable} ${inter.variable} font-sans antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        {/* Central de métricas (cliques, rolagem e gravação de sessão): danielscharp.com.br/painel */}
+        <Script src="https://danielscharp.com.br/t.js" strategy="afterInteractive" />
       </body>
     </html>
   )
